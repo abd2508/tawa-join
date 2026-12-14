@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>انضم إلى توا</title>
+<meta name="description" content="سجّل اهتمامك المبكر بمنصة توا الليبية — زبون، سائق، صاحب محل أو مطعم، أو تاجر — قبل الانطلاق الفعلي.">
+<meta property="og:title" content="توا — سجّل اهتمامك المبكر">
+<meta property="og:description" content="منصة ليبية تجمع التوصيل، التسوّق، النقل والتجارة في مكان واحد. سجّل اهتمامك الآن وكن من أوائل المستخدمين.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_LY">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%232d6a4f'/%3E%3Ctext x='50' y='68' font-size='55' text-anchor='middle' fill='white' font-family='sans-serif'%3Eت%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+  :root{
+    /* Layout: single-column mobile-first flow — hero, explainer, role-cards step, then a form
+       step that reveals role-specific fields; a success state replaces the form in place.
+       --primary is frozen (same value in both themes) because it's used as a FILL behind
+       fixed white text (hero, buttons) — it must never lighten in dark mode or the white
+       text loses contrast. --accent is the theme-adaptive token for colored text sitting
+       ON a surface (headings, back button) and may brighten in dark mode safely. */
+    --bg:#f7f5f0; --surface:#ffffff; --surface-2:#f0eee7;
+    --text:#182621; --text-2:#5b6b62; --border:#e3ddd1;
+    --primary:#2d6a4f; --accent:#2d6a4f; --primary-wash:#e7f0ea;
+    --danger:#b3261e; --focus:#2d6a4f; --gold:#b8860b;
+    --shadow: 0 1px 2px rgba(24,38,33,.06), 0 8px 24px rgba(24,38,33,.06);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#10180f; --surface:#182621; --surface-2:#1f2f27;
+      --text:#eef3ee; --text-2:#9fb3a8; --border:#2b3b33;
+      --primary:#2d6a4f; --accent:#6fc39a; --primary-wash:#1b2e25;
+      --danger:#ff8a80; --focus:#6fc39a; --gold:#e0b64a;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#10180f; --surface:#182621; --surface-2:#1f2f27;
+    --text:#eef3ee; --text-2:#9fb3a8; --border:#2b3b33;
+    --primary:#2d6a4f; --accent:#6fc39a; --primary-wash:#1b2e25;
+    --danger:#ff8a80; --focus:#6fc39a; --gold:#e0b64a;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+    color-scheme: dark;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;}
+  img{max-width:100%;}
+  body{
+    background:var(--bg); color:var(--text); direction:rtl; text-align:right;
+    font-family:"IBM Plex Sans Arabic","Tajawal",system-ui,-apple-system,sans-serif;
+    padding-left:max(16px, env(safe-area-inset-left,0px));
+    padding-right:max(16px, env(safe-area-inset-right,0px));
+  }
+  .wrap{max-width:460px; margin:0 auto; padding-bottom:48px;}
+  .hero{
+    margin-top:calc(-1 * env(safe-area-inset-top,0px));
+    padding-top:calc(env(safe-area-inset-top,0px) + 28px);
+    padding-bottom:22px; margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));
+    margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)));
+    background:var(--primary); /* solid, frozen color — keeps white text readable in both themes */
+    color:#fff; text-align:center;
+  }
+  .hero .inner{padding:0 20px;}
+  .brand{font-family:"Space Grotesk",system-ui,sans-serif; font-weight:700; font-size:30px; letter-spacing:.5px;}
+  .tag{font-size:15px; opacity:.95; margin-top:6px; line-height:1.6;}
+  .discount-banner{
+    display:inline-flex; align-items:center; gap:6px; margin-top:14px; background:rgba(255,255,255,.16);
+    border:1px solid rgba(255,255,255,.4); border-radius:999px; padding:7px 14px; font-size:12.5px; font-weight:600;
+  }
+  section{padding:20px 2px;}
+  h2{font-family:"Space Grotesk",system-ui,sans-serif; font-size:19px; margin:0 0 4px;}
+  .sub{color:var(--text-2); font-size:13.5px; margin:0 0 16px; line-height:1.6;}
+
+  .roles{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  .role-card{
+    background:var(--surface); border:1.5px solid var(--border); border-radius:16px;
+    padding:16px 10px; text-align:center; cursor:pointer; box-shadow:var(--shadow);
+    transition:border-color .15s, transform .1s;
+  }
+  .role-card:active{transform:scale(.98);}
+  .role-card:focus-visible{outline:2.5px solid var(--focus); outline-offset:2px;}
+  .role-card.selected{border-color:var(--primary); background:var(--primary-wash);}
+  .role-card .emoji{font-size:26px; display:block; margin-bottom:6px;}
+  .role-card .label{font-size:14px; font-weight:600;}
+  .role-card .desc{font-size:11px; color:var(--text-2); margin-top:4px; line-height:1.5; display:block;}
+
+  #step-form{display:none;}
+  form{display:none;}
+  form.show{display:block; animation:fade .25s ease;}
+  .role-explain{display:none; margin-top:24px; padding:18px; background:var(--surface); border:1px solid var(--border); border-radius:16px;}
+  .role-explain.show{display:block;}
+  .role-explain h3{font-size:14.5px; margin:0 0 8px; color:var(--accent);}
+  .role-explain p{font-size:13.5px; color:var(--text-2); line-height:1.85; margin:0;}
+  .role-explain .perk{display:block; margin-top:10px; font-size:13px; font-weight:700; color:var(--gold);}
+  .more-btn{
+    display:inline-flex; align-items:center; gap:4px; margin-top:12px; background:none; border:none;
+    color:var(--accent); font-size:13px; font-weight:700; font-family:inherit; cursor:pointer; padding:0;
+  }
+  .more-btn .chev{transition:transform .2s;}
+  .more-btn[aria-expanded="true"] .chev{transform:rotate(180deg);}
+  .more-details{display:none; margin-top:10px; padding-top:10px; border-top:1px solid var(--border);}
+  .more-details.show{display:block; animation:fade .2s ease;}
+  .more-details p{font-size:13.5px; color:var(--text-2); line-height:1.85; margin:0 0 10px;}
+  .more-details p:last-child{margin-bottom:0;}
+  .more-details ul{margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:9px;}
+  .more-details li{font-size:13.5px; color:var(--text-2); line-height:1.7; padding-right:20px; position:relative;}
+  .more-details li::before{content:"✓"; position:absolute; right:0; top:0; color:var(--primary); font-weight:700;}
+
+  .check-group{display:flex; flex-direction:column; gap:8px;}
+  .check-row{display:flex; align-items:center; gap:9px; font-size:13.5px;}
+  .check-row input{width:17px; height:17px; accent-color:var(--primary); flex-shrink:0;}
+  @keyframes fade{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+
+  .field{margin-bottom:14px;}
+  .field[hidden]{display:none;}
+  label{display:block; font-size:13.5px; font-weight:600; margin-bottom:6px; color:var(--text);}
+  label .opt{color:var(--text-2); font-weight:400;}
+  input[type=text], input[type=email], input[type=tel], select{
+    width:100%; padding:12px 14px; border-radius:12px; border:1.5px solid var(--border);
+    background:var(--surface); color:var(--text); font-size:15px; font-family:inherit;
+  }
+  input:focus, select:focus{outline:none; border-color:var(--focus); box-shadow:0 0 0 3px var(--primary-wash);}
+  .err{color:var(--danger); font-size:12.5px; margin-top:5px; display:none;}
+  .field.invalid .err{display:block;}
+  .field.invalid input, .field.invalid select{border-color:var(--danger);}
+
+  .consent{display:flex; align-items:flex-start; gap:10px; background:var(--surface-2); padding:12px 14px; border-radius:12px; margin-bottom:16px;}
+  .consent input{margin-top:3px; width:18px; height:18px; flex-shrink:0; accent-color:var(--primary);}
+  .consent span{font-size:13px; line-height:1.6; color:var(--text-2);}
+
+  .hp{position:absolute; left:-9999px; opacity:0;}
+
+  button.submit{
+    width:100%; padding:15px; border:none; border-radius:14px; background:var(--primary);
+    color:#fff; font-size:16px; font-weight:700; font-family:inherit; cursor:pointer;
+  }
+  button.submit:active{opacity:.88;}
+  button.submit:disabled{opacity:.6;}
+  .back{display:inline-flex; align-items:center; gap:6px; color:var(--accent); font-size:13.5px; font-weight:600; background:var(--surface-2); border:1.5px solid var(--border); border-radius:999px; padding:8px 16px; margin-bottom:16px; cursor:pointer; font-family:inherit;}
+  .back:active{background:var(--primary-wash);}
+
+  .notice{
+    display:flex; align-items:flex-start; gap:10px; margin-bottom:18px; padding:13px 14px;
+    background:#fff4d6; border:1px solid #e8c766; border-radius:14px; color:#5a4616; font-size:13px; line-height:1.75;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .notice{background:#2e2710; border-color:#5a4a1c; color:#f0dca3;}
+  }
+  :root[data-theme="dark"] .notice{background:#2e2710; border-color:#5a4a1c; color:#f0dca3;}
+  .notice .ic{font-size:17px; flex-shrink:0; line-height:1.4;}
+  .notice b{font-weight:700;}
+
+  .explainer{margin-top:28px; padding:18px; background:var(--surface); border:1px solid var(--border); border-radius:16px;}
+  .explainer h3{font-size:14px; margin:0 0 6px;}
+  .explainer p{font-size:13px; color:var(--text-2); line-height:1.8; margin:0;}
+
+  .brand-en{display:block; font-size:13px; font-weight:500; letter-spacing:2px; opacity:.85; margin-top:2px;}
+
+  .success{display:none; text-align:center; padding:50px 10px;}
+  .success.show{display:block;}
+  .check{width:64px; height:64px; border-radius:50%; background:var(--primary-wash); color:var(--primary); font-size:32px; display:flex; align-items:center; justify-content:center; margin:0 auto 16px;}
+  .success h2{margin-bottom:8px;}
+  .success p{color:var(--text-2); font-size:14px; line-height:1.7; max-width:320px; margin:0 auto;}
+
+  .soon{font-size:11px; color:var(--text-2); background:var(--surface-2); padding:1px 7px; border-radius:999px; margin-right:4px;}
+  footer.page-footer{max-width:460px; margin:0 auto; padding:10px 2px 24px; text-align:center; font-size:11.5px; color:var(--text-2);}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="inner">
+      <div class="brand">توا<span class="brand-en">TAWA</span></div>
+      <div class="tag" id="heroTag">توا… طلباتك وتوصيلك وتجارتك في مكان واحد<br>سجّل اهتمامك الآن وكن من أوائل مستخدمي توا</div>
+      <span class="discount-banner">🎉 خصومات خاصة لمن يسجّل الآن، خلال أول أسبوع من انطلاق الخدمة فعليًا</span>
+    </div>
+  </div>
+
+  <section id="step-role">
+    <div class="notice">
+      <span class="ic">ℹ️</span>
+      <span><b>هذا تسجيل اهتمام مبكر فقط</b> — وليس إنشاء حساب فعلي ولا تسجيلًا نهائيًا في توا. المنصة لم تنطلق بعد. بعد تعبئة بياناتك، سيتواصل فريق توا معك مباشرة عند بدء التشغيل الفعلي لاستكمال انضمامك الحقيقي.</span>
+    </div>
+    <div class="explainer" style="margin-top:0;">
+      <h3>ما هي توا؟</h3>
+      <p>توا منصة ليبية تجمع في مكان واحد: طلب التوصيل من المطاعم والمحلات، تسجيل السائقين للعمل، انضمام أصحاب المحلات والمطاعم، وتجارة الجملة بين التجّار والمحلات. المنصة الآن في مرحلة الإعداد، وهذا النموذج فقط لتسجيل رغبتك قبل الانطلاق الفعلي.</p>
+    </div>
+    <h2 style="margin-top:22px;">من أنت؟</h2>
+    <p class="sub">اختر الدور الذي يناسبك لنخصّص الأسئلة التالية.</p>
+    <div class="roles" id="roleCards">
+      <div class="role-card" data-role="customer" tabindex="0" role="button" aria-pressed="false"><span class="emoji">🧑‍🤝‍🧑</span><span class="label">زبون</span><span class="desc">تطلب من المطاعم والمحلات وتستلم طلبك لباب بيتك</span></div>
+      <div class="role-card" data-role="driver" tabindex="0" role="button" aria-pressed="false"><span class="emoji">🏍️</span><span class="label">سائق</span><span class="desc">توصّل الطلبات بدراجتك أو سيارتك وتكسب دخلاً</span></div>
+      <div class="role-card" data-role="provider" tabindex="0" role="button" aria-pressed="false"><span class="emoji">🏪</span><span class="label">صاحب محل أو مطعم</span><span class="desc">مطعم أو محل أو مخبز... تعرض منتجاتك وتبيع عبر توا</span></div>
+      <div class="role-card" data-role="trader" tabindex="0" role="button" aria-pressed="false"><span class="emoji">📦</span><span class="label">تاجر</span><span class="desc">استيراد أو توزيع أو بيع جملة للمحلات عبر توا</span></div>
+    </div>
+  </section>
+
+  <section id="step-form">
+    <button type="button" class="back" id="backBtn">→ رجوع لتغيير الدور</button>
+    <form id="joinForm">
+      <div class="field" id="f_providerType" hidden>
+        <label for="providerType">نوع النشاط <span class="opt">(إلزامي)</span></label>
+        <select id="providerType">
+          <option value="">اختر نوع النشاط…</option>
+          <option value="restaurant">مطعم</option>
+          <option value="cafe">مقهى</option>
+          <option value="market">سوق / محل</option>
+          <option value="bakery_sweets">مخبز وحلويات</option>
+          <option value="butcher">جزّار / محل لحوم</option>
+          <option value="grocery">محل مواد غذائية</option>
+          <option value="supermarket">سوبرماركت</option>
+          <option value="retail_shop">محل تجزئة صغير</option>
+          <option value="pharmacy">صيدلية</option>
+          <option value="water">مياه</option>
+          <option value="other">أخرى</option>
+        </select>
+        <div class="err">اختر نوع النشاط</div>
+      </div>
+
+      <div class="field" id="f_traderType" hidden>
+        <label for="traderType">نوع التاجر <span class="opt">(إلزامي)</span></label>
+        <select id="traderType">
+          <option value="">اختر نوع التاجر…</option>
+          <option value="importer">مستورد</option>
+          <option value="wholesaler">تاجر جملة</option>
+          <option value="distributor">موزّع</option>
+          <option value="manufacturer">مُصنّع</option>
+          <option value="cold_chain">سلسلة تبريد</option>
+          <option value="other">أخرى</option>
+        </select>
+        <div class="err">اختر نوع التاجر</div>
+      </div>
+
+      <div class="field">
+        <label for="fullName">الاسم الكامل</label>
+        <input type="text" id="fullName" placeholder="مثال: محمد علي" autocomplete="name">
+        <div class="err">اكتب الاسم كاملاً (بحروف لا أرقام فقط)</div>
+      </div>
+
+      <div class="field">
+        <label for="phone">رقم الهاتف</label>
+        <input type="tel" id="phone" placeholder="09XXXXXXXX" inputmode="tel" autocomplete="tel">
+        <div class="err">رقم هاتف ليبي غير صحيح (مثال: 0912345678)</div>
+      </div>
+
+      <div class="field">
+        <label for="email">البريد الإلكتروني <span class="opt">(اختياري)</span></label>
+        <input type="email" id="email" placeholder="example@email.com" autocomplete="email">
+        <div class="err">بريد إلكتروني غير صحيح</div>
+      </div>
+
+      <div class="field">
+        <label for="city">المدينة / المنطقة</label>
+        <select id="city">
+          <option value="">اختر المدينة…</option>
+          <option>طرابلس</option><option>بنغازي</option><option>مصراتة</option>
+          <option>الزاوية</option><option>صبراتة</option><option>زليتن</option>
+          <option>الخمس</option><option>غريان</option><option>سبها</option>
+          <option>طبرق</option><option>درنة</option><option>البيضاء</option>
+          <option>سرت</option><option value="__other__">مدينة أخرى…</option>
+        </select>
+        <div class="err">اختر المدينة</div>
+      </div>
+      <div class="field" id="f_cityOther" hidden>
+        <label for="cityOther">اكتب اسم المدينة</label>
+        <input type="text" id="cityOther" placeholder="اسم المدينة أو البلدية">
+        <div class="err">اكتب اسم المدينة</div>
+      </div>
+
+      <div class="field" id="f_businessName" hidden>
+        <label for="businessName">اسم النشاط / المحل <span class="opt">(اختياري)</span></label>
+        <input type="text" id="businessName" placeholder="مثال: مطعم الأمل">
+      </div>
+
+      <div class="field" id="f_interests" hidden>
+        <label>ما الخدمات التي تهمك أكثر؟ <span class="opt">(اختياري، يمكن اختيار أكثر من واحد)</span></label>
+        <div class="check-group">
+          <label class="check-row"><input type="checkbox" value="restaurants" class="interest">مطاعم</label>
+          <label class="check-row"><input type="checkbox" value="cafes" class="interest">مقاهي</label>
+          <label class="check-row"><input type="checkbox" value="grocery" class="interest">مواد غذائية</label>
+          <label class="check-row"><input type="checkbox" value="shopping" class="interest">التسوق من المحلات</label>
+          <label class="check-row"><input type="checkbox" value="delivery" class="interest">توصيل الطلبات</label>
+          <label class="check-row"><input type="checkbox" value="other" class="interest">خدمات أخرى</label>
+        </div>
+      </div>
+
+      <div class="field" id="f_vehicleType" hidden>
+        <label for="vehicleType">نوع المركبة <span class="opt">(اختياري)</span></label>
+        <select id="vehicleType">
+          <option value="">اختر…</option>
+          <option value="motorcycle">دراجة نارية</option>
+          <option value="car">سيارة</option>
+          <option value="tuktuk">توكتوك</option>
+          <option value="other">أخرى</option>
+        </select>
+      </div>
+
+      <input class="hp" type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+
+      <div class="consent">
+        <input type="checkbox" id="consent">
+        <span>أوافق أن يتواصل معي فريق توا عبر الهاتف أو واتساب أو البريد الإلكتروني بخصوص المنصة.</span>
+      </div>
+      <div class="field" id="f_consent" style="margin-top:-12px;" hidden>
+        <div class="err">يجب الموافقة على التواصل لإرسال التسجيل</div>
+      </div>
+
+      <button type="submit" class="submit" id="submitBtn">سجّل اهتمامي</button>
+    </form>
+
+    <div class="role-explain" id="explain_customer">
+      <h3>ماذا تحصل عليه كزبون؟</h3>
+      <p>تصفح المطاعم والمقاهي والمحلات القريبة منك، وتطلب ما تريد بضغطة واحدة، ثم تتابع طلبك من لحظة التأكيد حتى وصول السائق إلى بابك. الدفع يكون نقدًا عند الاستلام، مع فتح طرق دفع إلكترونية تدريجيًا. يمكنك حفظ عناوينك المفضّلة لطلب أسرع في المرات القادمة.</p>
+      <span class="perk">🎉 خصومات خاصة على طلباتك خلال أول أسبوع من انطلاق الخدمة فعليًا</span>
+      <button type="button" class="more-btn" data-target="more_customer" aria-expanded="false">اقرأ المزيد <span class="chev">▾</span></button>
+      <div class="more-details" id="more_customer">
+        <p>بخلاف تطبيقات التوصيل العامة، صُمّمت توا على تفاصيل تهمّك فعليًا:</p>
+        <ul>
+          <li>تتابع طلبك لحظة بلحظة من لحظة التأكيد حتى وصوله، مع إمكانية التواصل المباشر مع السائق.</li>
+          <li>نظام نقاط ولاء: تكسب نقاطًا مع طلباتك وتستخدمها لدفع جزء من ثمن طلباتك القادمة.</li>
+          <li>حجز مسبق لمنتجات المخابز والحلويات: تطلب الكمية التي تريدها لتسلّمها في وقت تحدده أنت، بدل المخاطرة بنفاد الكمية عند الوصول.</li>
+          <li>تقدر تعدّل أو تلغي الحجز المسبق قبل موعد الاستلام بفترة كافية، دون التزام مسبق بالدفع الكامل.</li>
+          <li>تحفظ أكثر من عنوان (المنزل، العمل...) للطلب بضغطة واحدة في كل مرة.</li>
+          <li>الدفع نقدًا عند الاستلام الآن، مع خطة لفتح طرق دفع إلكترونية تدريجيًا بعد الانطلاق.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="role-explain" id="explain_driver">
+      <h3>ماذا تحصل عليه كسائق؟</h3>
+      <p>تستقبل طلبات توصيل قريبة من موقعك وتختار ما يناسب وقتك، بدراجة نارية أو سيارة أو توكتوك، وتحصل على دخل إضافي من كل طلب تنفّذه. تفاصيل الأجر ومواعيد الصرف الدقيقة تُعلن عند انطلاق الخدمة فعليًا، وتوفّر لك المنصة تتبّعًا واضحًا للطلب والمسار ودعمًا عند أي مشكلة في الطريق، ويمكنك العمل بالساعات التي تناسبك دون التزام دائم بوقت محدد.</p>
+      <button type="button" class="more-btn" data-target="more_driver" aria-expanded="false">اقرأ المزيد <span class="chev">▾</span></button>
+      <div class="more-details" id="more_driver">
+        <p>توا تبني نظام توصيل مصمَّم لظروف العمل الفعلية في ليبيا:</p>
+        <ul>
+          <li>تستلم تفاصيل كل طلب (نقطة الاستلام والتسليم والمسافة التقريبية) قبل أن تقرر قبوله، فتختار فقط ما يناسب موقعك ووقتك.</li>
+          <li>خريطة واضحة للمسار، وتواصل مباشر مع الزبون أو المحل عند الحاجة.</li>
+          <li>نظام أجور حقيقي لكل توصيل تنفّذه، مع دعم فني لمكافآت تلقائية في فترات الذروة عند تفعيلها.</li>
+          <li>لا التزام بساعات ثابتة أو حدّ أدنى من الطلبات يوميًا — توقف الاستقبال في أي وقت يناسبك.</li>
+          <li>دعم ومتابعة من فريق توا في حال حدوث أي مشكلة أثناء الرحلة.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="role-explain" id="explain_provider">
+      <h3>ماذا تحصل عليه كصاحب محل أو مطعم؟</h3>
+      <p>سواء كان نشاطك مطعمًا أو مقهى أو محلًا أو مخبزًا أو غير ذلك، تعرض منتجاتك وقائمتك لعدد كبير من الزبائن المحتملين في منطقتك، وتستقبل الطلبات مباشرة على شاشة واضحة تديرها بنفسك. تتولّى المنصة إيجاد سائق لتوصيل طلباتك، وتمنحك تقارير مبيعات ولوحة تحكم لإدارة المنتجات والأسعار وساعات العمل. هذا يفتح لك قناة بيع جديدة دون الحاجة لبناء تطبيق أو موقع خاص بك.</p>
+      <button type="button" class="more-btn" data-target="more_provider" aria-expanded="false">اقرأ المزيد <span class="chev">▾</span></button>
+      <div class="more-details" id="more_provider">
+        <p>توا تمنحك تحكمًا تشغيليًا حقيقيًا في محلك أو مطعمك، لا مجرد واجهة عرض:</p>
+        <ul>
+          <li>تضيف وتعدّل منتجاتك وأسعارك وساعات عملك بنفسك، في أي وقت.</li>
+          <li>"وضع الازدحام": توقف استقبال الطلبات مؤقتًا بضغطة واحدة وقت الضغط الشديد أو نهاية الدوام، وتعيده متى شئت.</li>
+          <li>تعليم عنصر معيّن بأنه "نفد حتى الغد" دون حذفه نهائيًا من القائمة — يعود تلقائيًا بعد منتصف الليل.</li>
+          <li>تقارير مبيعات حقيقية: الأكثر مبيعًا، الكمية المباعة، والإيراد لكل منتج خلال الفترة التي تحدّدها.</li>
+          <li>تقدر تضيف حسابات لموظفين بصلاحيات محدودة (مثل الإيقاف المؤقت فقط أو عرض التقارير فقط) دون مشاركة حسابك الرئيسي.</li>
+          <li>إن كان نشاطك مخبزًا أو حلويات: نظام حجز مسبق كامل يتيح لك استقبال طلبات محدَّدة بالكمية والتوقيت، وفتح حجوزات هاتفية لزبائن يتصلون بك مباشرة.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="role-explain" id="explain_trader">
+      <h3>ماذا تحصل عليه كتاجر؟</h3>
+      <p>مستوردًا أو تاجر جملة أو موزّعًا أو مُصنّعًا، تتواصل مباشرة مع المحلات والمطاعم المسجّلة لبيعها بالجملة، وتستقبل طلبات الشراء وتدير فواتيرها وحدود الدفع والتسليم من مكان واحد. تنظّم المنصة عملية الطلب والتوريد بينك وبين عملائك التجاريين، وتقلّل الاعتماد على المكالمات والدفاتر الورقية، مما يساعدك على الوصول لعدد أكبر من المحلات والمطاعم دون جهد تسويقي إضافي.</p>
+      <button type="button" class="more-btn" data-target="more_trader" aria-expanded="false">اقرأ المزيد <span class="chev">▾</span></button>
+      <div class="more-details" id="more_trader">
+        <p>توا تنظّم علاقتك التجارية مع المحلات والمطاعم من أول طلب حتى الفاتورة:</p>
+        <ul>
+          <li>تسجيل دخول مباشر برقم هاتفك ورمز تحقق، دون الحاجة لحساب بريد إلكتروني معقّد.</li>
+          <li>كتالوج جملة تراه المحلات والمطاعم المسجّلة، فيطلبون منك بالكمية مباشرة عبر المنصة بدل المكالمات والدفاتر الورقية.</li>
+          <li>استقبال طلبات الشراء وإدارتها من مكان واحد.</li>
+          <li>تدقيق فواتير تلقائي (مطابقة بين الطلب والتسليم والفاتورة) يكشف أي خلاف في الكمية أو السعر فورًا.</li>
+          <li>مراجعة من طرف ثانٍ قبل ترحيل أي فاتورة لحساباتك النهائية — حماية إضافية من الأخطاء.</li>
+          <li>اطّلع على رصيدك المستحق في أي وقت.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="success" id="success">
+    <div class="check">✓</div>
+    <h2>تم استلام تسجيلك</h2>
+    <p>شكرًا لاهتمامك بتوا (Tawa). سنتواصل معك على رقم هاتفك فور بدء الاستخدام الفعلي للمنصة.</p>
+  </div>
+</div>
+
+<footer class="page-footer">© توا (Tawa) — هذا تسجيل اهتمام مسبق، وليس حسابًا فعليًا في المنصة.</footer>
+
+<script>
+(function(){
+  // SUBMIT_URL: رابط Google Apps Script Web App (يُستبدل بعد نشر الـ Apps Script).
+  var SUBMIT_URL = "https://script.google.com/macros/s/AKfycbxEOKKst2Rw5QLY4XiRfJhbRZHTMhZvclO2-LSsJFOEFMMEA89Ij0sThCTcD6Kdegqf-g/exec";
+
+  var role = null;
+  var formShownAt = null; // يُضبط عند ظهور النموذج فعليًا، لا عند تحميل الصفحة
+  var qs = new URLSearchParams(location.search);
+  var utm = {
+    utm_source: qs.get("utm_source") || "",
+    utm_medium: qs.get("utm_medium") || "",
+    utm_campaign: qs.get("utm_campaign") || "",
+    utm_content: qs.get("utm_content") || ""
+  };
+
+  var roleCards = document.querySelectorAll(".role-card");
+  var stepRole = document.getElementById("step-role");
+  var stepForm = document.getElementById("step-form");
+  var form = document.getElementById("joinForm");
+  var heroTag = document.getElementById("heroTag");
+
+  var HERO_BY_ROLE = {
+    customer: "اطلب من مطاعم ومحلات مدينتك بضغطة واحدة<br>سجّل اهتمامك الآن واحصل على خصومات خاصة أول أسبوع",
+    driver: "تحتاج دخلاً إضافيًا؟<br>انضم إلى شبكة سائقي توا الآن",
+    provider: "زد مبيعات محلك أو مطعمك مع توا<br>سجّل اهتمامك الآن وكن من أوائل المنضمّين",
+    trader: "وسّع شبكة بيعك بالجملة عبر توا<br>سجّل اهتمامك الآن وكن من أوائل المنضمّين"
+  };
+
+  roleCards.forEach(function(card){
+    card.addEventListener("click", function(){ selectRole(card); });
+    card.addEventListener("keydown", function(e){
+      if (e.key === "Enter" || e.key === " "){ e.preventDefault(); selectRole(card); }
+    });
+  });
+
+  function selectRole(card){
+    roleCards.forEach(function(c){ c.classList.remove("selected"); c.setAttribute("aria-pressed","false"); });
+    card.classList.add("selected"); card.setAttribute("aria-pressed","true");
+    role = card.getAttribute("data-role");
+    showFormFor(role);
+  }
+
+  document.getElementById("backBtn").addEventListener("click", function(){
+    form.classList.remove("show");
+    stepForm.style.display = "none";
+    stepRole.style.display = "block";
+  });
+
+  function showFormFor(r){
+    toggle("f_providerType", r === "provider");
+    toggle("f_traderType", r === "trader");
+    toggle("f_businessName", r === "provider" || r === "trader");
+    toggle("f_interests", r === "customer");
+    toggle("f_vehicleType", r === "driver");
+    ["customer","driver","provider","trader"].forEach(function(rr){
+      document.getElementById("explain_" + rr).classList.toggle("show", rr === r);
+    });
+    stepRole.style.display = "none";
+    stepForm.style.display = "block";
+    form.classList.add("show");
+    formShownAt = Date.now();
+  }
+  function toggle(id, show){ document.getElementById(id).hidden = !show; }
+
+  document.getElementById("city").addEventListener("change", function(){
+    toggle("f_cityOther", this.value === "__other__");
+  });
+
+  document.querySelectorAll(".more-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var details = document.getElementById(btn.getAttribute("data-target"));
+      var expanded = details.classList.toggle("show");
+      btn.setAttribute("aria-expanded", expanded ? "true" : "false");
+      btn.innerHTML = expanded ? 'إخفاء التفاصيل <span class="chev">▾</span>' : 'اقرأ المزيد <span class="chev">▾</span>';
+    });
+  });
+
+  function toAsciiDigits(s){
+    return (s || "").replace(/[٠-٩]/g, function(d){ return String(d.charCodeAt(0) - 0x0660); });
+  }
+
+  function normalizeLibyanPhone(raw){
+    var s = toAsciiDigits((raw || "").trim());
+    if (/[^0-9+\-\s()]/.test(s)) return null;
+    var digits = s.replace(/[^\d+]/g, "");
+    digits = digits.replace(/^00218/, "+218").replace(/^0(?=\d)/, "+218");
+    if (/^\d{9}$/.test(digits)) digits = "+218" + digits;
+    return digits;
+  }
+  function isValidLibyanPhone(norm){ return !!norm && /^\+2189\d{8}$/.test(norm); }
+
+  function setInvalid(fieldEl, bad){ fieldEl.classList.toggle("invalid", bad); }
+  function fieldOf(id){ return document.getElementById(id).closest(".field"); }
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var ok = true;
+
+    var fullName = document.getElementById("fullName").value.trim();
+    var nameHasLetter = /[^\d\s]/.test(fullName);
+    if (fullName.length < 2 || !nameHasLetter){ setInvalid(fieldOf("fullName"), true); ok = false; } else setInvalid(fieldOf("fullName"), false);
+
+    var phoneRaw = document.getElementById("phone").value.trim();
+    var phoneNorm = normalizeLibyanPhone(phoneRaw);
+    if (!isValidLibyanPhone(phoneNorm)){ setInvalid(fieldOf("phone"), true); ok = false; } else setInvalid(fieldOf("phone"), false);
+
+    var email = document.getElementById("email").value.trim();
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ setInvalid(fieldOf("email"), true); ok = false; } else setInvalid(fieldOf("email"), false);
+
+    var city = document.getElementById("city").value;
+    var cityOther = document.getElementById("cityOther").value.trim();
+    var cityIsOther = city === "__other__";
+    setInvalid(fieldOf("city"), !city);
+    setInvalid(fieldOf("cityOther"), cityIsOther && !cityOther);
+    if (!city || (cityIsOther && !cityOther)) ok = false;
+
+    if (role === "provider"){
+      var pt = document.getElementById("providerType").value;
+      if (!pt){ setInvalid(fieldOf("providerType"), true); ok = false; } else setInvalid(fieldOf("providerType"), false);
+    }
+    if (role === "trader"){
+      var tt = document.getElementById("traderType").value;
+      if (!tt){ setInvalid(fieldOf("traderType"), true); ok = false; } else setInvalid(fieldOf("traderType"), false);
+    }
+
+    var consentEl = document.getElementById("consent");
+    var consentField = document.getElementById("f_consent");
+    if (!consentEl.checked){ consentField.hidden = false; consentField.classList.add("invalid"); ok = false; }
+    else { consentField.hidden = true; consentField.classList.remove("invalid"); }
+
+    var honeypot = document.getElementById("website").value;
+    var tooFast = formShownAt !== null && (Date.now() - formShownAt) < 3000;
+    if (honeypot || tooFast){ return; }
+
+    if (!ok) return;
+
+    var interests = Array.prototype.map.call(
+      document.querySelectorAll(".interest:checked"), function(el){ return el.value; }
+    );
+
+    var payload = {
+      role: role,
+      full_name: fullName,
+      phone: phoneNorm,
+      email: email || null,
+      city: cityIsOther ? cityOther : city,
+      provider_type: role === "provider" ? document.getElementById("providerType").value : null,
+      trader_type: role === "trader" ? document.getElementById("traderType").value : null,
+      business_name: (role === "provider" || role === "trader") ? (document.getElementById("businessName").value.trim() || null) : null,
+      vehicle_type: role === "driver" ? (document.getElementById("vehicleType").value || null) : null,
+      customer_interests: role === "customer" ? interests : null,
+      consent: true,
+      submitted_at: new Date().toISOString(),
+      utm_source: utm.utm_source, utm_medium: utm.utm_medium, utm_campaign: utm.utm_campaign, utm_content: utm.utm_content
+    };
+
+    var btn = document.getElementById("submitBtn");
+    btn.disabled = true; btn.textContent = "جارٍ الإرسال…";
+
+    function showSuccess(){
+      stepForm.style.display = "none";
+      document.getElementById("success").classList.add("show");
+    }
+    function showFailure(){
+      btn.disabled = false; btn.textContent = "سجّل اهتمامي";
+      alert_fallback();
+    }
+
+    if (SUBMIT_URL && SUBMIT_URL.indexOf("http") === 0){
+      fetch(SUBMIT_URL, { method:"POST", headers:{"Content-Type":"text/plain"}, body: JSON.stringify(payload) })
+        .then(function(res){ return res.json(); })
+        .then(function(data){ if (!data || data.ok !== true) throw new Error("bad_response"); showSuccess(); })
+        .catch(showFailure);
+    } else {
+      setTimeout(showSuccess, 500);
+    }
+
+    function alert_fallback(){
+      var old = btn.parentNode.querySelector(".submit-err");
+      if (old) old.remove();
+      var note = document.createElement("div");
+      note.className = "submit-err";
+      note.style.color = "var(--danger)"; note.style.fontSize = "13px"; note.style.textAlign="center"; note.style.marginTop="8px";
+      note.textContent = "تعذّر حفظ تسجيلك، تحقق من الاتصال وحاول مجددًا.";
+      btn.insertAdjacentElement("afterend", note);
+    }
+  });
+
+  (function initFromUtm(){
+    var targetRole = utm.utm_content;
+    if (HERO_BY_ROLE[targetRole]) heroTag.innerHTML = HERO_BY_ROLE[targetRole];
+    if (["customer","driver","provider","trader"].indexOf(targetRole) !== -1){
+      var card = document.querySelector('.role-card[data-role="' + targetRole + '"]');
+      if (card) selectRole(card);
+    }
+  })();
+})();
+</script>
+</body>
+</html>
