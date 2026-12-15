@@ -386,6 +386,14 @@
 <footer class="page-footer">© توا (Tawa) — هذا تسجيل اهتمام مسبق، وليس حسابًا فعليًا في المنصة.</footer>
 
 <script>
+/* Meta Pixel — قياس فقط، لا يرسل اسمًا ولا هاتفًا. أي فشل فيه لا يؤثر على الصفحة. */
+try{
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','2101577153837390');fbq('track','PageView');
+}catch(e){}
+function tawaTrack(kind,name,data){try{if(window.fbq){data?fbq(kind,name,data):fbq(kind,name);}}catch(e){}}
+</script>
+<script>
 (function(){
   // SUBMIT_URL: رابط Google Apps Script Web App (يُستبدل بعد نشر الـ Apps Script).
   var SUBMIT_URL = "https://script.google.com/macros/s/AKfycbxEOKKst2Rw5QLY4XiRfJhbRZHTMhZvclO2-LSsJFOEFMMEA89Ij0sThCTcD6Kdegqf-g/exec";
@@ -424,6 +432,7 @@
     roleCards.forEach(function(c){ c.classList.remove("selected"); c.setAttribute("aria-pressed","false"); });
     card.classList.add("selected"); card.setAttribute("aria-pressed","true");
     role = card.getAttribute("data-role");
+    tawaTrack("track","ViewContent",{content_name:"role_"+role});
     showFormFor(role);
   }
 
@@ -447,6 +456,10 @@
     form.classList.add("show");
     formShownAt = Date.now();
   }
+  var formStartSent = false;
+  form.addEventListener("focusin", function(){
+    if (!formStartSent){ formStartSent = true; tawaTrack("trackCustom","FormStart",{content_name:"join_"+role}); }
+  });
   function toggle(id, show){ document.getElementById(id).hidden = !show; }
 
   document.getElementById("city").addEventListener("change", function(){
@@ -545,6 +558,7 @@
     btn.disabled = true; btn.textContent = "جارٍ الإرسال…";
 
     function showSuccess(){
+      tawaTrack("track","Lead",{content_name:"join_"+role});
       stepForm.style.display = "none";
       document.getElementById("success").classList.add("show");
     }
