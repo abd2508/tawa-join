@@ -389,7 +389,7 @@
 /* Meta Pixel — قياس فقط، لا يرسل اسمًا ولا هاتفًا. أي فشل فيه لا يؤثر على الصفحة. */
 try{
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init','2101577153837390');fbq('track','PageView');
+fbq('set','autoConfig',false,'2101577153837390');fbq('init','2101577153837390',{});fbq('track','PageView');
 }catch(e){}
 function tawaTrack(kind,name,data){try{if(window.fbq){data?fbq(kind,name,data):fbq(kind,name);}}catch(e){}}
 </script>
