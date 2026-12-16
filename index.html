@@ -597,5 +597,85 @@ function tawaTrack(kind,name,data){try{if(window.fbq){data?fbq(kind,name,data):f
   })();
 })();
 </script>
+<script>
+/* قياس سلوك الصفحة — أحداث مخصصة بلا أي قيم يكتبها الزائر (أسماء الحقول فقط) */
+(function(){
+try{
+  var T0=Date.now(), maxScroll=0, sent={}, seenFields={}, exitSent=false;
+  function tr(name,data){ try{ if(typeof tawaTrack==="function") tawaTrack("trackCustom",name,data||{}); }catch(e){} }
+  function once(key,name,data){ if(sent[key]) return; sent[key]=1; tr(name,data); }
+  function step(){ try{ var f=document.getElementById("step-form"); return (f && f.style.display==="block")?"form":"role"; }catch(e){ return "role"; } }
+
+  // 1) وقت البقاء (ثوانٍ، والصفحة ظاهرة فقط)
+  var visibleMs=0, lastTick=Date.now();
+  setInterval(function(){
+    var now=Date.now();
+    if(document.visibilityState==="visible") visibleMs+=now-lastTick;
+    lastTick=now;
+    var s=visibleMs/1000;
+    [5,15,30,60,120].forEach(function(t){ if(s>=t) once("t"+t,"TimeOnPage",{seconds:t,step:step()}); });
+  },1000);
+
+  // 2) عمق التمرير
+  function onScroll(){
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    if(h<=0) return;
+    var p=Math.min(100,Math.round((window.pageYOffset/h)*100));
+    if(p>maxScroll) maxScroll=p;
+    [25,50,75,100].forEach(function(t){ if(p>=t) once("s"+t,"ScrollDepth",{percent:t}); });
+  }
+  window.addEventListener("scroll",onScroll,{passive:true});
+
+  // 3) أول لمسة/نقرة على الصفحة (هل يتفاعل الزائر أصلًا)
+  ["pointerdown","touchstart","keydown"].forEach(function(ev){
+    window.addEventListener(ev,function(){ once("firstInteract","FirstInteraction",{after_seconds:Math.round((Date.now()-T0)/1000)}); },{passive:true,once:true});
+  });
+
+  // 4) أي حقل لُمس (اسم الحقل فقط) + الخروج منه فارغًا أو معبّأً دون قراءة القيمة
+  var form=document.getElementById("joinForm");
+  if(form){
+    form.addEventListener("focusin",function(e){
+      var id=e.target&&e.target.id; if(!id||seenFields[id]) return; seenFields[id]=1;
+      tr("FieldFocus",{field:id});
+    });
+    form.addEventListener("focusout",function(e){
+      var t=e.target, id=t&&t.id; if(!id||t.type==="checkbox") return;
+      var filled=!!(t.value&&String(t.value).length>0);
+      once("fo_"+id+"_"+(filled?1:0),"FieldLeft",{field:id,filled:filled});
+    });
+    // 5) محاولة الإرسال + أسماء الحقول غير الصالحة
+    form.addEventListener("submit",function(){
+      setTimeout(function(){
+        var bad=[];
+        document.querySelectorAll("#joinForm .field.invalid").forEach(function(f){
+          var i=f.querySelector("input,select,textarea"); bad.push(i&&i.id?i.id:f.id);
+        });
+        tr("SubmitAttempt",{invalid_count:bad.length,invalid_fields:bad.join(",").slice(0,120)});
+      },0);
+    });
+  }
+
+  // 6) أزرار: رجوع، اقرأ المزيد، تنزيل أي رابط خارجي
+  var back=document.getElementById("backBtn");
+  if(back) back.addEventListener("click",function(){ tr("BackToRoles",{}); });
+  document.querySelectorAll(".more-btn").forEach(function(b){
+    b.addEventListener("click",function(){ tr("ReadMoreClick",{target:b.getAttribute("data-target")||""}); });
+  });
+  document.addEventListener("click",function(e){
+    var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;
+    if(a&&a.href&&a.hostname!==location.hostname) tr("OutboundClick",{host:a.hostname});
+  });
+
+  // 7) الخروج: آخر خطوة، أقصى تمرير، المدة
+  function exitOnce(){
+    if(exitSent) return; exitSent=true;
+    var s=Math.round(visibleMs/1000);
+    tr("PageExit",{step:step(),max_scroll:maxScroll,seconds:s,form_started:!!Object.keys(seenFields).length});
+  }
+  window.addEventListener("pagehide",exitOnce);
+  document.addEventListener("visibilitychange",function(){ if(document.visibilityState==="hidden") exitOnce(); });
+}catch(e){}
+})();
+</script>
 </body>
 </html>
